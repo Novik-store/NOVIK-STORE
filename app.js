@@ -1,7 +1,16 @@
+```javascript
 const $ = (id) => document.getElementById(id);
 
 let products = [];
 let cart = JSON.parse(localStorage.getItem("novik_cart") || "[]");
+
+let currentUser = null;
+let currentRole = null;
+let authMode = "login";
+
+// ==============================
+// GENERAL FUNCTIONS
+// ==============================
 
 const formatPrice = (price) =>
   new Intl.NumberFormat("uk-UA", {
@@ -28,6 +37,194 @@ function showToast(message) {
   setTimeout(() => toast.classList.remove("show"), 2800);
 }
 
+// ==============================
+// AUTHENTICATION
+// ==============================
+
+function openAuth() {
+  $("authModal").classList.add("active");
+  document.body.classList.add("locked");
+  updateAuthInterface();
+}
+
+function closeAuth() {
+  $("authModal").classList.remove("active");
+  document.body.classList.remove("locked");
+}
+
+function setAuthMode(mode) {
+  authMode = mode;
+
+  $("loginTab").classList.toggle("active", mode === "login");
+  $("registerTab").classList.toggle("active", mode === "register");
+
+  $("authTitle").innerHTML = mode === "login"
+    ? 'ВХІД <span>В АКАУНТ</span>'
+    : 'СТВОРЕННЯ <span>АКАУНТА</span>';
+
+  $("authNameLabel").hidden = mode !== "register";
+  $("authName").required = mode === "register";
+
+  $("authPassword").autocomplete =
+    mode === "login" ? "current-password" : "new-password";
+
+  $("authSubmit").textContent =
+    mode === "login" ? "УВІЙТИ" : "ЗАРЕЄСТРУВАТИСЯ";
+
+  $("authMessage").textContent = "";
+}
+
+function updateAuthInterface() {
+  const loggedIn = Boolean(currentUser);
+
+  $("authButton").textContent = loggedIn
+    ? "МІЙ АКАУНТ"
+    : "УВІЙТИ";
+
+  $("authForm").hidden = loggedIn;
+  $("accountInfo").hidden = !loggedIn;
+
+  $("loginTab").hidden = loggedIn;
+  $("registerTab").hidden = loggedIn;
+
+  $("adminLink").hidden = currentRole !== "admin";
+
+  if (loggedIn) {
+    $("accountEmail").textContent =
+      "Ви увійшли як: " + currentUser.email;
+  } else {
+    setAuthMode("login");
+  }
+}
+
+async function refreshAuthState() {
+  try {
+    const { data, error } = await db.auth.getUser();
+
+    if (error) throw error;
+
+    currentUser = data.user || null;
+    currentRole = null;
+
+    if (currentUser) {
+      const { data: profile, error: profileError } = await db
+        .from("profiles")
+        .select("role")
+        .eq("id", currentUser.id)
+        .maybeSingle();
+
+      if (profileError) {
+        console.error("Profile error:", profileError);
+      } else {
+        currentRole = profile?.role || "user";
+      }
+    }
+
+    updateAuthInterface();
+
+  } catch (error) {
+    console.error("Auth state error:", error);
+    currentUser = null;
+    currentRole = null;
+    updateAuthInterface();
+  }
+}
+
+async function submitAuth(event) {
+  event.preventDefault();
+
+  const button = $("authSubmit");
+  const message = $("authMessage");
+
+  const email = $("authEmail").value.trim();
+  const password = $("authPassword").value;
+  const name = $("authName").value.trim();
+
+  button.disabled = true;
+  message.textContent = "Зачекай, виконується перевірка...";
+
+  try {
+    if (authMode === "register") {
+
+      if (!name || name.length > 100) {
+        throw new Error("Введи коректне ім'я.");
+      }
+
+      const { data, error } = await db.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: name
+          }
+        }
+      });
+
+      if (error) throw error;
+
+      if (data.session) {
+        await refreshAuthState();
+        message.textContent = "Акаунт успішно створено!";
+        showToast("Реєстрація успішна!");
+      } else {
+        message.textContent =
+          "Реєстрація створена. Перевір пошту та підтверди email, якщо це вимагає Supabase.";
+      }
+
+    } else {
+
+      const { error } = await db.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) throw error;
+
+      await refreshAuthState();
+
+      closeAuth();
+      showToast(
+        currentRole === "admin"
+          ? "Вітаємо, адміністраторе!"
+          : "Вхід успішний!"
+      );
+    }
+
+  } catch (error) {
+    console.error("Authentication error:", error);
+
+    message.textContent =
+      error.message || "Не вдалося виконати операцію.";
+
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function logout() {
+  try {
+    const { error } = await db.auth.signOut();
+
+    if (error) throw error;
+
+    currentUser = null;
+    currentRole = null;
+
+    updateAuthInterface();
+    closeAuth();
+
+    showToast("Ви вийшли з акаунта.");
+
+  } catch (error) {
+    console.error(error);
+    showToast("Не вдалося вийти з акаунта.");
+  }
+}
+
+// ==============================
+// CART
+// ==============================
+
 function saveCart() {
   localStorage.setItem("novik_cart", JSON.stringify(cart));
   renderCart();
@@ -47,8 +244,10 @@ async function loadProducts() {
 
     products = data || [];
     renderProducts();
+
   } catch (error) {
     console.error(error);
+
     grid.innerHTML = `
       <div class="empty-message">
         Не вдалося завантажити каталог.
@@ -197,8 +396,10 @@ function renderCart() {
 
   $("cartItems").innerHTML = cart.map(item => `
     <div class="cart-item">
-      <img src="${escapeHTML(item.image_url || "")}"
-           alt="${escapeHTML(item.name)}">
+      <img
+        src="${escapeHTML(item.image_url || "")}"
+        alt="${escapeHTML(item.name)}"
+      >
 
       <div class="cart-item-info">
         <h4>${escapeHTML(item.name)}</h4>
@@ -246,6 +447,10 @@ function closeCheckout() {
   document.body.classList.remove("locked");
 }
 
+// ==============================
+// CHECKOUT
+// ==============================
+
 async function submitOrder(event) {
   event.preventDefault();
 
@@ -259,8 +464,6 @@ async function submitOrder(event) {
   button.textContent = "ОБРОБКА...";
 
   try {
-    // Перевіряємо актуальні ціни з бази,
-    // а не довіряємо цінам із браузера.
     const { data: currentProducts, error: productError } = await db
       .from("products")
       .select("id, name, price, is_active")
@@ -279,8 +482,11 @@ async function submitOrder(event) {
         throw new Error("Один із товарів більше недоступний.");
       }
 
-      if (!Number.isInteger(item.quantity) ||
-          item.quantity < 1 || item.quantity > 20) {
+      if (
+        !Number.isInteger(item.quantity) ||
+        item.quantity < 1 ||
+        item.quantity > 20
+      ) {
         throw new Error("Некоректна кількість товару.");
       }
 
@@ -297,8 +503,7 @@ async function submitOrder(event) {
       0
     );
 
-    const form = event.target;
-    const formData = new FormData(form);
+    const formData = new FormData(event.target);
 
     const order = {
       customer_name: String(formData.get("name")).trim(),
@@ -332,7 +537,8 @@ async function submitOrder(event) {
 
     cart = [];
     saveCart();
-    form.reset();
+
+    event.target.reset();
     closeCheckout();
 
     showToast("Замовлення успішно оформлено!");
@@ -340,18 +546,61 @@ async function submitOrder(event) {
   } catch (error) {
     console.error(error);
     showToast(error.message || "Помилка оформлення замовлення.");
+
   } finally {
     button.disabled = false;
     button.textContent = "ПІДТВЕРДИТИ ЗАМОВЛЕННЯ";
   }
 }
 
-// Event listeners
+// ==============================
+// EVENT LISTENERS
+// ==============================
+
+// Authentication
+
+$("authButton").addEventListener("click", openAuth);
+$("closeAuth").addEventListener("click", closeAuth);
+
+$("authModal").addEventListener("click", event => {
+  if (event.target === $("authModal")) {
+    closeAuth();
+  }
+});
+
+$("loginTab").addEventListener("click", () => {
+  setAuthMode("login");
+});
+
+$("registerTab").addEventListener("click", () => {
+  setAuthMode("register");
+});
+
+$("authForm").addEventListener("submit", submitAuth);
+$("logoutButton").addEventListener("click", logout);
+
+// Update interface after login/logout/token changes.
+// setTimeout avoids running additional Supabase requests
+// inside the auth state callback.
+
+db.auth.onAuthStateChange(() => {
+  setTimeout(() => {
+    refreshAuthState();
+  }, 0);
+});
+
+// Products
 
 $("productGrid").addEventListener("click", event => {
   const button = event.target.closest("[data-add]");
   if (button) addToCart(button.dataset.add);
 });
+
+$("searchInput").addEventListener("input", renderProducts);
+$("categoryFilter").addEventListener("change", renderProducts);
+$("sortFilter").addEventListener("change", renderProducts);
+
+// Cart
 
 $("cartItems").addEventListener("click", event => {
   const target = event.target;
@@ -369,22 +618,24 @@ $("cartItems").addEventListener("click", event => {
   }
 });
 
-$("searchInput").addEventListener("input", renderProducts);
-$("categoryFilter").addEventListener("change", renderProducts);
-$("sortFilter").addEventListener("change", renderProducts);
-
 $("openCart").addEventListener("click", openCart);
 $("closeCart").addEventListener("click", closeCart);
 $("cartOverlay").addEventListener("click", closeCart);
+
+// Checkout
 
 $("checkoutButton").addEventListener("click", openCheckout);
 $("closeCheckout").addEventListener("click", closeCheckout);
 
 $("checkoutModal").addEventListener("click", event => {
-  if (event.target === $("checkoutModal")) closeCheckout();
+  if (event.target === $("checkoutModal")) {
+    closeCheckout();
+  }
 });
 
 $("checkoutForm").addEventListener("submit", submitOrder);
+
+// Mobile menu
 
 $("menuButton").addEventListener("click", () => {
   document.querySelector(".navigation").classList.toggle("open");
@@ -396,7 +647,11 @@ document.querySelectorAll(".navigation a").forEach(link => {
   });
 });
 
-// Initial load
+// ==============================
+// INITIALIZATION
+// ==============================
 
 renderCart();
 loadProducts();
+refreshAuthState();
+```
