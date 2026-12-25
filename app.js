@@ -30,10 +30,12 @@ function escapeHTML(value) {
 
 function showToast(message) {
   const toast = $("toast");
+  if (!toast) return;
+
   toast.textContent = message;
   toast.classList.add("show");
 
-  setTimeout(() => toast.classList.remove("show"), 2800);
+  setTimeout(() => toast.classList.remove("show"), 3500);
 }
 
 // ==============================
@@ -144,7 +146,6 @@ async function submitAuth(event) {
 
   try {
     if (authMode === "register") {
-
       if (!name || name.length > 100) {
         throw new Error("Введи коректне ім'я.");
       }
@@ -171,7 +172,6 @@ async function submitAuth(event) {
       }
 
     } else {
-
       const { error } = await db.auth.signInWithPassword({
         email,
         password
@@ -191,7 +191,6 @@ async function submitAuth(event) {
 
   } catch (error) {
     console.error("Authentication error:", error);
-
     message.textContent =
       error.message || "Не вдалося виконати операцію.";
 
@@ -447,6 +446,44 @@ function closeCheckout() {
 }
 
 // ==============================
+// ORDER EMAIL
+// ==============================
+
+function createOrderEmail(order, orderItems, orderNumber) {
+  const itemsText = orderItems.map((item, index) => {
+    return `${index + 1}. ${item.name}
+   Кількість: ${item.quantity}
+   Ціна за одиницю: ${formatPrice(item.price)}
+   Сума: ${formatPrice(item.price * item.quantity)}`;
+  }).join("\n\n");
+
+  const subject = `Нове замовлення NØVIK STORE ${orderNumber}`;
+
+  const body = `НОВЕ ЗАМОВЛЕННЯ — NØVIK STORE
+
+Номер замовлення: ${orderNumber}
+
+ДАНІ ПОКУПЦЯ:
+Ім'я та прізвище: ${order.customer_name}
+Телефон: ${order.phone}
+Місто: ${order.city}
+Адреса / відділення доставки: ${order.warehouse}
+
+ТОВАРИ:
+${itemsText}
+
+ЗАГАЛЬНА СУМА: ${formatPrice(order.total)}
+
+КОМЕНТАР ДО ЗАМОВЛЕННЯ:
+${order.comment || "Не вказано"}
+
+--------------------------------
+NØVIK STORE`;
+
+  return `mailto:samp111517@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+// ==============================
 // CHECKOUT
 // ==============================
 
@@ -463,6 +500,8 @@ async function submitOrder(event) {
   button.textContent = "ОБРОБКА...";
 
   try {
+    // Отримуємо актуальні дані товарів із Supabase.
+
     const { data: currentProducts, error: productError } = await db
       .from("products")
       .select("id, name, price, is_active")
@@ -505,10 +544,10 @@ async function submitOrder(event) {
     const formData = new FormData(event.target);
 
     const order = {
-      customer_name: String(formData.get("name")).trim(),
-      phone: String(formData.get("phone")).trim(),
-      city: String(formData.get("city")).trim(),
-      warehouse: String(formData.get("warehouse")).trim(),
+      customer_name: String(formData.get("name") || "").trim(),
+      phone: String(formData.get("phone") || "").trim(),
+      city: String(formData.get("city") || "").trim(),
+      warehouse: String(formData.get("warehouse") || "").trim(),
       comment: String(formData.get("comment") || "").trim(),
       items: orderItems,
       total: total
@@ -528,11 +567,28 @@ async function submitOrder(event) {
       throw new Error("Перевір правильність заповнення форми.");
     }
 
+    // Генеруємо номер замовлення.
+
+    const orderNumber =
+      "NV-" + Date.now().toString().slice(-8);
+
+    // Зберігаємо замовлення в Supabase.
+
     const { error } = await db
       .from("orders")
       .insert(order);
 
     if (error) throw error;
+
+    // Формуємо лист для менеджера.
+
+    const emailLink = createOrderEmail(
+      order,
+      orderItems,
+      orderNumber
+    );
+
+    // Очищаємо кошик після успішного збереження.
 
     cart = [];
     saveCart();
@@ -540,11 +596,24 @@ async function submitOrder(event) {
     event.target.reset();
     closeCheckout();
 
-    showToast("Замовлення успішно оформлено!");
+    // Показуємо повідомлення покупцю.
+
+    showToast(
+      "Дякуємо за замовлення! З вами скоро зв'яжеться менеджер."
+    );
+
+    // Відкриваємо поштову програму покупця.
+
+    setTimeout(() => {
+      window.location.href = emailLink;
+    }, 700);
 
   } catch (error) {
-    console.error(error);
-    showToast(error.message || "Помилка оформлення замовлення.");
+    console.error("Order error:", error);
+
+    showToast(
+      error.message || "Помилка оформлення замовлення."
+    );
 
   } finally {
     button.disabled = false;
@@ -578,9 +647,7 @@ $("registerTab").addEventListener("click", () => {
 $("authForm").addEventListener("submit", submitAuth);
 $("logoutButton").addEventListener("click", logout);
 
-// Update interface after login/logout/token changes.
-// setTimeout avoids running additional Supabase requests
-// inside the auth state callback.
+// Supabase auth state
 
 db.auth.onAuthStateChange(() => {
   setTimeout(() => {
@@ -653,4 +720,3 @@ document.querySelectorAll(".navigation a").forEach(link => {
 renderCart();
 loadProducts();
 refreshAuthState();
-```
