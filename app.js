@@ -1,4 +1,3 @@
-```javascript
 const $ = (id) => document.getElementById(id);
 
 let products = [];
