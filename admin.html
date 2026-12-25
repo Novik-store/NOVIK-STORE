@@ -6,45 +6,155 @@
   <title>NØVIK STORE — Admin</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
     body { min-height:100vh; padding:25px; }
     .admin-container { max-width:1100px; margin:40px auto; }
-    .admin-card { background:#191919; border:1px solid #34302b; padding:25px; margin:20px 0; }
-    .admin-card h2 { font-family:'Playfair Display',serif; color:#c5a77b; margin-bottom:20px; }
-    .admin-form { display:grid; grid-template-columns:repeat(2,1fr); gap:15px; }
-    .admin-form label { display:block; color:#bbb; font-size:13px; }
-    .admin-form input,.admin-form select,.admin-form textarea {
-      width:100%; margin-top:8px; background:#222; color:white;
-      border:1px solid #444; padding:12px;
+    .admin-card {
+      background:#191919;
+      border:1px solid #34302b;
+      padding:25px;
+      margin:20px 0;
     }
-    .admin-form textarea { min-height:80px; }
+    .admin-card h2 {
+      font-family:'Playfair Display',serif;
+      color:#c5a77b;
+      margin-bottom:20px;
+    }
+    .admin-form {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:15px;
+    }
+    .admin-form label {
+      display:block;
+      color:#bbb;
+      font-size:13px;
+    }
+    .admin-form input,
+    .admin-form select,
+    .admin-form textarea {
+      width:100%;
+      margin-top:8px;
+      background:#222;
+      color:white;
+      border:1px solid #444;
+      padding:12px;
+      border-radius:3px;
+    }
+    .admin-form textarea { min-height:100px; resize:vertical; }
     .admin-form button { grid-column:1/-1; }
-    .admin-table { width:100%; border-collapse:collapse; font-size:13px; }
+    .admin-table {
+      width:100%;
+      border-collapse:collapse;
+      font-size:13px;
+    }
     .admin-table th,.admin-table td {
-      border-bottom:1px solid #34302b; padding:13px 9px;
-      text-align:left; vertical-align:top;
+      border-bottom:1px solid #34302b;
+      padding:13px 9px;
+      text-align:left;
+      vertical-align:middle;
     }
     .admin-table th { color:#c5a77b; }
-    .admin-table select { background:#222; color:white; padding:8px; }
-    .admin-table button { padding:8px; margin:3px; border:1px solid #c5a77b; background:transparent; color:#c5a77b; }
+    .admin-table select {
+      background:#222;
+      color:white;
+      padding:8px;
+      max-width:130px;
+    }
+    .admin-table button {
+      padding:8px;
+      margin:3px;
+      border:1px solid #c5a77b;
+      background:transparent;
+      color:#c5a77b;
+      cursor:pointer;
+    }
     .admin-section { overflow-x:auto; }
     .admin-hidden { display:none !important; }
-    .admin-top { display:flex; justify-content:space-between; align-items:center; gap:15px; }
-    .admin-top button { background:#222; color:white; padding:10px 16px; border:1px solid #555; }
+    .admin-top {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:15px;
+    }
+    .admin-top button {
+      background:#222;
+      color:white;
+      padding:10px 16px;
+      border:1px solid #555;
+    }
     .admin-message { color:#c5a77b; margin-top:15px; font-size:13px; }
+    .admin-preview {
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:12px;
+    }
+    .admin-preview-item {
+      position:relative;
+      width:100px;
+      height:100px;
+      border:1px solid #444;
+      background:#222;
+    }
+    .admin-preview-item img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+    .admin-preview-item button {
+      position:absolute;
+      top:3px;
+      right:3px;
+      background:#111;
+      color:white;
+      border:1px solid #c5a77b;
+      cursor:pointer;
+    }
+    .admin-product-image {
+      width:55px;
+      height:55px;
+      object-fit:cover;
+      background:#222;
+    }
+    .admin-actions { min-width:190px; }
+    .admin-hint {
+      color:#888;
+      font-size:12px;
+      margin-top:7px;
+    }
+    .admin-cancel {
+      background:transparent;
+      border:1px solid #777;
+      color:white;
+      padding:12px;
+      cursor:pointer;
+    }
+    .admin-form-actions {
+      grid-column:1/-1;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .admin-form-actions button { flex:1; }
     @media(max-width:600px) {
+      body { padding:12px; }
       .admin-form { grid-template-columns:1fr; }
       .admin-container { margin:20px auto; }
       .admin-card { padding:15px; }
+      .admin-top { align-items:flex-start; }
     }
   </style>
 </head>
-<body>
 
+<body>
 <div class="admin-container">
 
   <div class="admin-top">
-    <a class="logo" href="index.html">NØVIK<span>ADMIN PANEL</span></a>
+    <a class="logo" href="index.html">
+      NØVIK<span>ADMIN PANEL</span>
+    </a>
     <button id="logoutButton" class="admin-hidden">Вийти</button>
   </div>
 
@@ -53,17 +163,13 @@
 
     <form id="loginForm">
       <label>Email
-        <input type="email" name="email" required>
+        <input type="email" name="email" required autocomplete="email">
       </label>
-
       <br>
-
       <label>Пароль
-        <input type="password" name="password" required>
+        <input type="password" name="password" required autocomplete="current-password">
       </label>
-
       <br>
-
       <button class="primary-button full-button" type="submit">
         УВІЙТИ
       </button>
@@ -75,18 +181,27 @@
   <div id="dashboard" class="admin-hidden">
 
     <section class="admin-card">
-      <h2>ДОДАТИ НОВИЙ ТОВАР</h2>
+      <h2 id="productFormTitle">ДОДАТИ НОВИЙ ТОВАР</h2>
 
       <form id="productForm" class="admin-form">
-        <label>Назва товару
-          <input name="name" required maxlength="150">
+
+        <label>Назва товару *
+          <input name="name" required maxlength="150" placeholder="Назва товару">
         </label>
 
-        <label>Ціна (грн)
+        <label>Бренд
+          <input name="brand" maxlength="100" placeholder="Назва бренду">
+        </label>
+
+        <label>Ціна (грн) *
           <input name="price" type="number" min="0.01" step="0.01" required>
         </label>
 
-        <label>Категорія
+        <label>Акційна ціна (грн)
+          <input name="sale_price" type="number" min="0.01" step="0.01" placeholder="Необов'язково">
+        </label>
+
+        <label>Категорія *
           <select name="category" required>
             <option value="men">Чоловічі</option>
             <option value="women">Жіночі</option>
@@ -94,17 +209,49 @@
           </select>
         </label>
 
-        <label>Посилання на фото
-          <input name="image_url" type="url" required>
+        <label>Кількість на складі *
+          <input name="stock" type="number" min="0" step="1" value="1" required>
         </label>
 
-        <label style="grid-column:1/-1">Опис
-          <textarea name="description" maxlength="2000"></textarea>
+        <label style="grid-column:1/-1">
+          Фотографії товару *
+          <input
+            id="productImages"
+            name="images"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+          >
+          <span class="admin-hint">
+            JPG, PNG або WEBP. Можна вибрати декілька фото.
+            Максимум 5 фото, до 5 МБ кожне.
+          </span>
         </label>
 
-        <button class="primary-button" type="submit">
-          ДОДАТИ ТОВАР
-        </button>
+        <div style="grid-column:1/-1">
+          <div id="imagePreview" class="admin-preview"></div>
+        </div>
+
+        <label style="grid-column:1/-1">
+          Опис товару
+          <textarea name="description" maxlength="2000"
+            placeholder="Опиши товар..."></textarea>
+        </label>
+
+        <label style="grid-column:1/-1">
+          <input type="checkbox" name="is_active" checked
+            style="width:auto;margin-right:8px">
+          Опублікувати товар у каталозі
+        </label>
+
+        <div class="admin-form-actions">
+          <button class="primary-button" type="submit" id="saveProductButton">
+            ДОДАТИ ТОВАР
+          </button>
+          <button type="button" class="admin-cancel admin-hidden" id="cancelEdit">
+            СКАСУВАТИ РЕДАГУВАННЯ
+          </button>
+        </div>
       </form>
 
       <p id="productMessage" class="admin-message"></p>
@@ -116,8 +263,10 @@
         <table class="admin-table">
           <thead>
             <tr>
+              <th>Фото</th>
               <th>Назва</th>
               <th>Ціна</th>
+              <th>Залишок</th>
               <th>Статус</th>
               <th>Дії</th>
             </tr>
