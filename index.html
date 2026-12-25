@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="NØVIK STORE — магазин преміальних ароматів.">
+  <title>NØVIK STORE — Premium Fragrances</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="#">NØVIK<span>STORE</span></a>
+
+  <nav class="navigation">
+    <a href="#home">Головна</a>
+    <a href="#catalog">Каталог</a>
+    <a href="#about">Про нас</a>
+    <a href="#contacts">Контакти</a>
+  </nav>
+
+  <button class="cart-button" id="openCart">
+    Кошик <span id="cartCount">0</span>
+  </button>
+
+  <button class="menu-button" id="menuButton" aria-label="Меню">☰</button>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="eyebrow">DISCOVER YOUR SIGNATURE SCENT</span>
+      <h1>АРОМАТ,<br>ЯКИЙ <span>ЗАПАМ'ЯТОВУЄТЬСЯ</span></h1>
+      <p>Відкрий колекцію ароматів для тих, хто цінує стиль, характер та індивідуальність.</p>
+      <a href="#catalog" class="primary-button">ПЕРЕГЛЯНУТИ КАТАЛОГ ↗</a>
+    </div>
+    <div class="hero-decoration">
+      <div class="hero-circle"></div>
+      <div class="hero-label">NØVIK<br>COLLECTION</div>
+    </div>
+  </section>
+
+  <section class="benefits">
+    <div>✦ Якісна продукція</div>
+    <div>✦ Зручне замовлення</div>
+    <div>✦ Доставка по Україні</div>
+  </section>
+
+  <section class="catalog section" id="catalog">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">OUR COLLECTION</span>
+        <h2>НАША <span>КОЛЕКЦІЯ</span></h2>
+      </div>
+      <p>Знайди аромат, який відображає саме тебе.</p>
+    </div>
+
+    <div class="catalog-tools">
+      <input id="searchInput" type="search" placeholder="Пошук ароматів...">
+      <select id="categoryFilter">
+        <option value="all">Усі категорії</option>
+        <option value="men">Чоловічі</option>
+        <option value="women">Жіночі</option>
+        <option value="unisex">Унісекс</option>
+      </select>
+      <select id="sortFilter">
+        <option value="default">За замовчуванням</option>
+        <option value="cheap">Від дешевих</option>
+        <option value="expensive">Від дорогих</option>
+      </select>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+      <div class="loading">Завантаження каталогу...</div>
+    </div>
+  </section>
+
+  <section class="about section" id="about">
+    <span class="eyebrow">ABOUT NØVIK</span>
+    <h2>СТИЛЬ ПОЧИНАЄТЬСЯ <span>З ДЕТАЛЕЙ</span></h2>
+    <p>NØVIK STORE — простір ароматів, де кожен може знайти щось особливе. Ми прагнемо зробити вибір та придбання ароматів зручними й приємними.</p>
+  </section>
+
+  <section class="newsletter section" id="contacts">
+    <h2>ЗАЛИШАЙСЯ <span>НА ЗВ'ЯЗКУ</span></h2>
+    <p>Маєш питання щодо товару або замовлення?</p>
+    <a href="https://t.me/YOUR_TELEGRAM" class="primary-button" target="_blank" rel="noopener">НАПИСАТИ НАМ ↗</a>
+  </section>
+</main>
+
+<footer class="footer">
+  <a class="logo" href="#">NØVIK<span>STORE</span></a>
+  <p>© 2026 NØVIK STORE. Усі права захищені.</p>
+  <p>Premium Fragrances</p>
+</footer>
+
+<!-- CART -->
+<div class="overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="drawer-header">
+    <h2>ТВІЙ КОШИК</h2>
+    <button id="closeCart" aria-label="Закрити">✕</button>
+  </div>
+  <div id="cartItems" class="cart-items"></div>
+  <div class="cart-footer">
+    <div class="total-line">
+      <span>Разом:</span>
+      <strong id="cartTotal">0 ₴</strong>
+    </div>
+    <button class="primary-button full-button" id="checkoutButton">ОФОРМИТИ ЗАМОВЛЕННЯ</button>
+  </div>
+</aside>
+
+<!-- CHECKOUT -->
+<div class="modal" id="checkoutModal">
+  <div class="modal-content">
+    <button class="modal-close" id="closeCheckout" aria-label="Закрити">✕</button>
+    <span class="eyebrow">ORDER DETAILS</span>
+    <h2>ОФОРМЛЕННЯ <span>ЗАМОВЛЕННЯ</span></h2>
+
+    <form id="checkoutForm">
+      <label>Ваше ім'я
+        <input name="name" required maxlength="100" placeholder="Ім'я та прізвище">
+      </label>
+      <label>Номер телефону
+        <input name="phone" required maxlength="25" type="tel" placeholder="+380...">
+      </label>
+      <label>Місто
+        <input name="city" required maxlength="100" placeholder="Ваше місто">
+      </label>
+      <label>Номер відділення / поштомату
+        <input name="warehouse" required maxlength="150" placeholder="Номер або адреса">
+      </label>
+      <label>Коментар до замовлення
+        <textarea name="comment" maxlength="500" placeholder="Додаткова інформація (необов'язково)"></textarea>
+      </label>
+      <div class="checkout-total">
+        До сплати за замовлення: <strong id="checkoutTotal">0 ₴</strong>
+      </div>
+      <button type="submit" class="primary-button full-button" id="submitOrder">ПІДТВЕРДИТИ ЗАМОВЛЕННЯ</button>
+      <p class="form-note">Після оформлення менеджер зв'яжеться з вами для підтвердження деталей.</p>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="supabase.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
