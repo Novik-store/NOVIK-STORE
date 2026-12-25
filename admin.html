@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NØVIK STORE — Admin</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body { min-height:100vh; padding:25px; }
+    .admin-container { max-width:1100px; margin:40px auto; }
+    .admin-card { background:#191919; border:1px solid #34302b; padding:25px; margin:20px 0; }
+    .admin-card h2 { font-family:'Playfair Display',serif; color:#c5a77b; margin-bottom:20px; }
+    .admin-form { display:grid; grid-template-columns:repeat(2,1fr); gap:15px; }
+    .admin-form label { display:block; color:#bbb; font-size:13px; }
+    .admin-form input,.admin-form select,.admin-form textarea {
+      width:100%; margin-top:8px; background:#222; color:white;
+      border:1px solid #444; padding:12px;
+    }
+    .admin-form textarea { min-height:80px; }
+    .admin-form button { grid-column:1/-1; }
+    .admin-table { width:100%; border-collapse:collapse; font-size:13px; }
+    .admin-table th,.admin-table td {
+      border-bottom:1px solid #34302b; padding:13px 9px;
+      text-align:left; vertical-align:top;
+    }
+    .admin-table th { color:#c5a77b; }
+    .admin-table select { background:#222; color:white; padding:8px; }
+    .admin-table button { padding:8px; margin:3px; border:1px solid #c5a77b; background:transparent; color:#c5a77b; }
+    .admin-section { overflow-x:auto; }
+    .admin-hidden { display:none !important; }
+    .admin-top { display:flex; justify-content:space-between; align-items:center; gap:15px; }
+    .admin-top button { background:#222; color:white; padding:10px 16px; border:1px solid #555; }
+    .admin-message { color:#c5a77b; margin-top:15px; font-size:13px; }
+    @media(max-width:600px) {
+      .admin-form { grid-template-columns:1fr; }
+      .admin-container { margin:20px auto; }
+      .admin-card { padding:15px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="admin-container">
+
+  <div class="admin-top">
+    <a class="logo" href="index.html">NØVIK<span>ADMIN PANEL</span></a>
+    <button id="logoutButton" class="admin-hidden">Вийти</button>
+  </div>
+
+  <section class="admin-card" id="loginSection">
+    <h2>ВХІД АДМІНІСТРАТОРА</h2>
+
+    <form id="loginForm">
+      <label>Email
+        <input type="email" name="email" required>
+      </label>
+
+      <br>
+
+      <label>Пароль
+        <input type="password" name="password" required>
+      </label>
+
+      <br>
+
+      <button class="primary-button full-button" type="submit">
+        УВІЙТИ
+      </button>
+    </form>
+
+    <p id="loginMessage" class="admin-message"></p>
+  </section>
+
+  <div id="dashboard" class="admin-hidden">
+
+    <section class="admin-card">
+      <h2>ДОДАТИ НОВИЙ ТОВАР</h2>
+
+      <form id="productForm" class="admin-form">
+        <label>Назва товару
+          <input name="name" required maxlength="150">
+        </label>
+
+        <label>Ціна (грн)
+          <input name="price" type="number" min="0.01" step="0.01" required>
+        </label>
+
+        <label>Категорія
+          <select name="category" required>
+            <option value="men">Чоловічі</option>
+            <option value="women">Жіночі</option>
+            <option value="unisex">Унісекс</option>
+          </select>
+        </label>
+
+        <label>Посилання на фото
+          <input name="image_url" type="url" required>
+        </label>
+
+        <label style="grid-column:1/-1">Опис
+          <textarea name="description" maxlength="2000"></textarea>
+        </label>
+
+        <button class="primary-button" type="submit">
+          ДОДАТИ ТОВАР
+        </button>
+      </form>
+
+      <p id="productMessage" class="admin-message"></p>
+    </section>
+
+    <section class="admin-card">
+      <h2>КАТАЛОГ ТОВАРІВ</h2>
+      <div class="admin-section">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Назва</th>
+              <th>Ціна</th>
+              <th>Статус</th>
+              <th>Дії</th>
+            </tr>
+          </thead>
+          <tbody id="adminProducts"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="admin-card">
+      <h2>ЗАМОВЛЕННЯ КЛІЄНТІВ</h2>
+      <div class="admin-section">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Номер</th>
+              <th>Клієнт</th>
+              <th>Товари</th>
+              <th>Сума</th>
+              <th>Статус</th>
+              <th>Дата</th>
+            </tr>
+          </thead>
+          <tbody id="adminOrders"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="supabase.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
