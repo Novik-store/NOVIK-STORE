@@ -24,9 +24,12 @@
     <a href="#contacts">Контакти</a>
   </nav>
 
-  <button class="cart-button" id="openCart">
-    Кошик <span id="cartCount">0</span>
-  </button>
+  <div class="header-actions">
+    <button class="auth-button" id="authButton">УВІЙТИ</button>
+    <button class="cart-button" id="openCart">
+      Кошик <span id="cartCount">0</span>
+    </button>
+  </div>
 
   <button class="menu-button" id="menuButton" aria-label="Меню">☰</button>
 </header>
@@ -99,6 +102,44 @@
   <p>Premium Fragrances</p>
 </footer>
 
+<!-- AUTH MODAL -->
+<div class="modal" id="authModal">
+  <div class="modal-content auth-modal-content">
+    <button class="modal-close" id="closeAuth" aria-label="Закрити">✕</button>
+
+    <span class="eyebrow">NØVIK ACCOUNT</span>
+    <h2 id="authTitle">ВХІД <span>В АКАУНТ</span></h2>
+
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" id="loginTab">Вхід</button>
+      <button type="button" class="auth-tab" id="registerTab">Реєстрація</button>
+    </div>
+
+    <form id="authForm">
+      <label id="authNameLabel" hidden>Ваше ім'я
+        <input id="authName" type="text" maxlength="100" placeholder="Ім'я">
+      </label>
+
+      <label>Email
+        <input id="authEmail" type="email" required autocomplete="email" placeholder="example@email.com">
+      </label>
+
+      <label>Пароль
+        <input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="Мінімум 6 символів">
+      </label>
+
+      <button type="submit" class="primary-button full-button" id="authSubmit">УВІЙТИ</button>
+      <p class="form-note" id="authMessage" aria-live="polite"></p>
+    </form>
+
+    <div id="accountInfo" hidden>
+      <p id="accountEmail"></p>
+      <a href="admin.html" id="adminLink" hidden>ВІДКРИТИ АДМІН-ПАНЕЛЬ ↗</a>
+      <button type="button" class="primary-button full-button" id="logoutButton">ВИЙТИ З АКАУНТА</button>
+    </div>
+  </div>
+</div>
+
 <!-- CART -->
 <div class="overlay" id="cartOverlay"></div>
 <aside class="cart-drawer" id="cartDrawer">
@@ -154,3 +195,4 @@
 <script src="app.js"></script>
 </body>
 </html>
+```
