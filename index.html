@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NØVIK STORE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#0b0b0b;
+  --panel:#151515;
+  --gold:#c5a36b;
+  --gold-light:#e0c18c;
+  --white:#f5f1e9;
+  --muted:#999;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Manrope',sans-serif;
+}
+button,input,textarea,select { font:inherit; }
+button { cursor:pointer; }
+a { color:inherit; text-decoration:none; }
+
+/* HEADER */
+
+header {
+  height:82px;
+  padding:0 5%;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(10,10,10,.96);
+  border-bottom:1px solid #29251f;
+  backdrop-filter:blur(15px);
+}
+
+.logo {
+  color:var(--gold);
+  font-family:'Cormorant Garamond',serif;
+  font-size:35px;
+  font-weight:600;
+  letter-spacing:7px;
+  text-align:center;
+  white-space:nowrap;
+}
+
+.header-left { justify-self:start; }
+.header-right { justify-self:end; }
+
+.icon-button {
+  background:transparent;
+  color:var(--white);
+  border:1px solid #39352e;
+  border-radius:7px;
+  width:47px;
+  height:43px;
+  font-size:22px;
+  transition:.25s;
+}
+.icon-button:hover {
+  border-color:var(--gold);
+  color:var(--gold);
+}
+
+.menu-button {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:5px;
+}
+.menu-button span {
+  width:21px;
+  height:1.5px;
+  background:currentColor;
+  display:block;
+}
+
+.cart-button {
+  padding:12px 15px;
+  background:transparent;
+  border:1px solid #39352e;
+  color:var(--white);
+  border-radius:7px;
+  font-size:12px;
+}
+.cart-button:hover {
+  border-color:var(--gold);
+  color:var(--gold);
+}
+
+/* HERO */
+
+.hero {
+  min-height:560px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:90px 20px;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%,#30271b 0%,#171411 35%,#0b0b0b 75%);
+  border-bottom:1px solid #30291f;
+}
+
+.hero::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,transparent,#ffffff03,transparent);
+  pointer-events:none;
+}
+
+.hero-label {
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:7px;
+  margin-bottom:25px;
+}
+
+.hero h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(43px,8vw,82px);
+  font-weight:400;
+  line-height:1.05;
+  letter-spacing:2px;
+  margin-bottom:20px;
+}
+
+.hero p {
+  color:#b5aea2;
+  max-width:450px;
+  font-size:13px;
+  line-height:2;
+}
+
+.gold-btn {
+  margin-top:32px;
+  padding:15px 32px;
+  background:var(--gold);
+  color:#111;
+  border:1px solid var(--gold);
+  border-radius:3px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+  transition:.3s;
+}
+.gold-btn:hover {
+  background:transparent;
+  color:var(--gold);
+}
+
+/* SECTIONS */
+
+.section {
+  padding:75px 6%;
+}
+
+.section-title {
+  text-align:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:45px;
+  font-weight:500;
+  letter-spacing:1px;
+}
+
+.section-subtitle {
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:1px;
+  margin:8px 0 38px;
+}
+
+/* CATEGORIES */
+
+.categories {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:14px;
+}
+
+.category {
+  background:linear-gradient(145deg,#1d1b18,#111);
+  border:1px solid #332d23;
+  color:var(--white);
+  padding:25px 10px;
+  border-radius:5px;
+  transition:.3s;
+}
+.category:hover {
+  border-color:var(--gold);
+  color:var(--gold);
+  transform:translateY(-3px);
+}
+.category span {
+  display:block;
+  font-size:25px;
+  margin-bottom:12px;
+  color:var(--gold);
+}
+.category strong {
+  font-size:11px;
+  font-weight:600;
+}
+
+/* CATALOG */
+
+.catalog-tools {
+  display:flex;
+  gap:12px;
+  margin-bottom:25px;
+  flex-wrap:wrap;
+}
+
+.search-input,.filter-select {
+  background:#171717;
+  border:1px solid #37332d;
+  color:white;
+  border-radius:4px;
+  padding:13px;
+  font-size:12px;
+}
+.search-input { flex:1; min-width:180px; }
+.filter-select { min-width:155px; }
+
+.products {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.product {
+  background:#151515;
+  border:1px solid #29251f;
+  border-radius:5px;
+  overflow:hidden;
+  transition:.3s;
+}
+.product:hover {
+  transform:translateY(-5px);
+  border-color:#806b4b;
+}
+
+.product-image {
+  height:245px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(145deg,#29251e,#111);
+  color:#8f7955;
+  font-family:'Cormorant Garamond',serif;
+  font-size:25px;
+  letter-spacing:5px;
+}
+.product-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.product-info { padding:17px; }
+.product-category {
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.product h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:21px;
+  line-height:1.2;
+  font-weight:600;
+  margin:11px 0;
+}
+.product-description {
+  color:#999;
+  font-size:10px;
+  line-height:1.8;
+  min-height:72px;
+}
+.price-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:18px;
+}
+.price {
+  color:var(--gold);
+  font-size:16px;
+  font-weight:700;
+}
+.add-btn {
+  padding:9px 12px;
+  border:1px solid var(--gold);
+  background:transparent;
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:1px;
+  border-radius:3px;
+}
+.add-btn:hover {
+  background:var(--gold);
+  color:#111;
+}
+.discount-note {
+  margin-top:9px;
+  font-size:9px;
+  color:#bba47c;
+}
+
+.empty-category {
+  grid-column:1/-1;
+  text-align:center;
+  color:#999;
+  padding:55px 15px;
+  border:1px dashed #39332a;
+}
+
+/* SOCIAL ICONS */
+
+.socials {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:25px;
+  flex-wrap:wrap;
+  padding:30px 10px;
+}
+
+.social-link {
+  width:68px;
+  height:68px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  transition:.3s;
+  animation:socialPulse 2.8s ease-in-out infinite;
+}
+
+.social-link svg {
+  width:31px;
+  height:31px;
+  fill:currentColor;
+}
+
+.telegram {
+  background:#229ed9;
+  box-shadow:0 0 15px #229ed988,0 0 30px #229ed944;
+}
+.instagram {
+  background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);
+  box-shadow:0 0 15px #e1306c88,0 0 30px #e1306c44;
+}
+.tiktok {
+  background:#050505;
+  box-shadow:0 0 15px #ffffff55,0 0 30px #ffffff22;
+}
+
+.social-link:hover {
+  transform:scale(1.15);
+  animation:none;
+}
+.telegram:hover { box-shadow:0 0 25px #229ed9,0 0 45px #229ed9aa; }
+.instagram:hover { box-shadow:0 0 25px #e1306c,0 0 45px #e1306caa; }
+.tiktok:hover { box-shadow:0 0 25px white,0 0 45px #ffffff88; }
+
+.social-link:nth-child(2) { animation-delay:.3s; }
+.social-link:nth-child(3) { animation-delay:.6s; }
+
+@keyframes socialPulse {
+  0%,100% { transform:scale(1); }
+  50% { transform:scale(1.07); }
+}
+
+/* SIDE MENU - LEFT */
+
+.menu-overlay {
+  position:fixed;
+  inset:0;
+  background:#000b;
+  z-index:29;
+  display:none;
+}
+.menu-overlay.show { display:block; }
+
+.side-menu {
+  position:fixed;
+  top:0;
+  left:-340px;
+  width:min(320px,85vw);
+  height:100%;
+  padding:28px 23px;
+  overflow-y:auto;
+  background:#151515;
+  border-right:1px solid #453a2a;
+  z-index:30;
+  transition:left .35s ease;
+}
+.side-menu.open { left:0; }
+
+.menu-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:38px;
+}
+.menu-top .logo {
+  font-size:27px;
+  text-align:left;
+}
+.close-menu {
+  background:none;
+  color:white;
+  border:0;
+  font-size:28px;
+}
+.side-menu h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:29px;
+  color:var(--gold);
+  margin-bottom:15px;
+}
+.menu-category {
+  width:100%;
+  display:block;
+  text-align:left;
+  padding:15px 4px;
+  background:none;
+  color:#ddd;
+  border:0;
+  border-bottom:1px solid #302d28;
+  font-size:12px;
+  transition:.2s;
+}
+.menu-category:hover { color:var(--gold); padding-left:10px; }
+.menu-social-title {
+  color:#999;
+  font-size:9px;
+  letter-spacing:3px;
+  text-align:center;
+  margin-top:35px;
+}
+.side-menu .socials { gap:14px; padding:20px 0; }
+.side-menu .social-link { width:52px; height:52px; }
+.side-menu .social-link svg { width:24px; height:24px; }
+
+/* FOOTER */
+
+footer {
+  padding:55px 6% 30px;
+  text-align:center;
+  background:#111;
+  border-top:1px solid #30291f;
+}
+.footer-logo {
+  color:var(--gold);
+  font-family:'Cormorant Garamond',serif;
+  font-size:38px;
+  letter-spacing:7px;
+}
+.footer-caption {
+  color:#888;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-top:8px;
+}
+footer .socials { margin-top:20px; }
+.copyright {
+  color:#666;
+  font-size:9px;
+  margin-top:20px;
+}
+
+/* CART */
+
+.modal-backdrop {
+  position:fixed;
+  inset:0;
+  background:#000c;
+  z-index:40;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+.modal-backdrop.show { display:flex; }
+
+.modal {
+  width:min(570px,100%);
+  max-height:90vh;
+  overflow-y:auto;
+  padding:25px;
+  background:#171717;
+  border:1px solid #51432d;
+  border-radius:7px;
+}
+.modal-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+.modal-header h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:32px;
+  font-weight:500;
+}
+.close-modal {
+  color:white;
+  background:none;
+  border:0;
+  font-size:25px;
+}
+
+.cart-item {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:14px 0;
+  border-bottom:1px solid #333;
+}
+.cart-item-name { font-size:11px; line-height:1.5; }
+.cart-item-price { color:var(--gold); font-size:11px; margin-top:5px; }
+.quantity { display:flex; align-items:center; gap:7px; }
+.quantity button {
+  width:26px;
+  height:26px;
+  background:#292929;
+  color:white;
+  border:1px solid #444;
+  border-radius:3px;
+}
+.remove-item { color:#e58b8b!important; }
+
+.cart-total {
+  display:flex;
+  justify-content:space-between;
+  margin:22px 0;
+  font-size:14px;
+}
+.cart-total strong { color:var(--gold); }
+
+.checkout-form { display:grid; gap:11px; }
+.checkout-form h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:27px;
+  margin:5px 0;
+}
+.checkout-form label {
+  color:#aaa;
+  font-size:10px;
+}
+.checkout-form input,.checkout-form textarea {
+  width:100%;
+  padding:13px;
+  background:#242424;
+  color:white;
+  border:1px solid #414141;
+  border-radius:3px;
+  outline:none;
+  font-size:12px;
+}
+.checkout-form input:focus,.checkout-form textarea:focus {
+  border-color:var(--gold);
+}
+.checkout-form textarea { min-height:75px; resize:vertical; }
+
+.order-result {
+  display:none;
+  margin-top:20px;
+  padding:15px;
+  background:#222;
+  border:1px solid #51432d;
+  border-radius:5px;
+}
+.order-result.show { display:block; }
+.order-result pre {
+  white-space:pre-wrap;
+  font-family:'Manrope',sans-serif;
+  color:#ddd;
+  font-size:11px;
+  line-height:1.8;
+}
+.copy-btn,.telegram-btn {
+  display:block;
+  width:100%;
+  padding:13px;
+  border-radius:3px;
+  margin-top:10px;
+  text-align:center;
+  font-size:11px;
+  font-weight:800;
+}
+.copy-btn {
+  background:var(--gold);
+  color:#111;
+  border:0;
+}
+.telegram-btn {
+  background:#229ed9;
+  color:white;
+  border:0;
+}
+.small-note {
+  color:#999;
+  font-size:10px;
+  line-height:1.7;
+  margin-top:12px;
+}
+
+@media(max-width:600px) {
+  header { height:72px; padding:0 4%; }
+  .logo { font-size:28px; letter-spacing:5px; }
+  .icon-button { width:40px; height:39px; }
+  .cart-button { padding:11px 9px; font-size:10px; }
+  .hero { min-height:460px; }
+  .section { padding:55px 4%; }
+  .section-title { font-size:39px; }
+  .products { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .product-image { height:165px; }
+  .product-info { padding:11px; }
+  .product h3 { font-size:18px; }
+  .product-description { font-size:9px; min-height:95px; }
+  .price { font-size:13px; }
+  .add-btn { padding:8px 7px; font-size:8px; }
+  .social-link { width:61px; height:61px; }
+  .social-link svg { width:28px; height:28px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto!important;
+    animation:none!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-left">
+    <button class="icon-button menu-button" onclick="toggleMenu()" aria-label="Відкрити меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <a class="logo" href="#">NØVIK</a>
+
+  <div class="header-right">
+    <button class="cart-button" onclick="openCart()">
+      КОШИК (<span id="cart-count">0</span>)
+    </button>
+  </div>
+</header>
+
+<div class="menu-overlay" id="menu-overlay" onclick="closeMenu()"></div>
+
+<aside class="side-menu" id="side-menu">
+  <div class="menu-top">
+    <span class="logo">NØVIK</span>
+    <button class="close-menu" onclick="closeMenu()">×</button>
+  </div>
+
+  <h3>Категорії</h3>
+  <button class="menu-category" onclick="chooseCategory('all')">Усі товари</button>
+  <button class="menu-category" onclick="chooseCategory('perfumes')">Парфуми</button>
+  <button class="menu-category" onclick="chooseCategory('sneakers')">Кросівки</button>
+  <button class="menu-category" onclick="chooseCategory('hoodies')">Кофти</button>
+  <button class="menu-category" onclick="chooseCategory('bags')">Чоловічі сумки</button>
+  <button class="menu-category" onclick="chooseCategory('watches')">Ручні годинники</button>
+
+  <p class="menu-social-title">МИ В СОЦМЕРЕЖАХ</p>
+
+  <div class="socials">
+    <a class="social-link telegram" href="https://t.me/novik_store" target="_blank" rel="noopener" aria-label="Telegram">
+      <svg viewBox="0 0 24 24"><path d="M21.7 4.3 18.5 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5 1 12c-1.1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.2 1.3z"/></svg>
+    </a>
+    <a class="social-link instagram" href="https://www.instagram.com/novik_storee/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7zm5 2.3a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 2.2a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6zm5.7-3.1a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z"/></svg>
+    </a>
+    <a class="social-link tiktok" href="https://www.tiktok.com/@novik_store1" target="_blank" rel="noopener" aria-label="TikTok">
+      <svg viewBox="0 0 24 24"><path d="M19.6 7.1a6.8 6.8 0 0 1-4.2-1.5v9.1a6.1 6.1 0 1 1-6.1-6.1c.4 0 .8 0 1.2.1v3.4a2.8 2.8 0 1 0 1.9 2.6V2h3.1c.2 2.1 1.9 3.8 4.1 4v1.1z"/></svg>
+    </a>
+  </div>
+</aside>
+
+<main>
+
+<section class="hero">
+  <div class="hero-label">PREMIUM STYLE · NØVIK STORE</div>
+  <h1>Стиль починається<br>з деталей</h1>
+  <p>Речі, які підкреслюють твій характер. Відкрий для себе колекцію NØVIK.</p>
+  <button class="gold-btn" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">
+    ПЕРЕГЛЯНУТИ КАТАЛОГ
+  </button>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Категорії</h2>
+  <p class="section-subtitle">ОБЕРИ СВІЙ СТИЛЬ</p>
+
+  <div class="categories">
+    <button class="category" onclick="chooseCategory('perfumes')"><span>✦</span><strong>Парфуми</strong></button>
+    <button class="category" onclick="chooseCategory('sneakers')"><span>◇</span><strong>Кросівки</strong></button>
+    <button class="category" onclick="chooseCategory('hoodies')"><span>◈</span><strong>Кофти</strong></button>
+    <button class="category" onclick="chooseCategory('bags')"><span>▣</span><strong>Чоловічі сумки</strong></button>
+    <button class="category" onclick="chooseCategory('watches')"><span>◷</span><strong>Годинники</strong></button>
+  </div>
+</section>
+
+<section class="section" id="catalog">
+  <h2 class="section-title">Колекція</h2>
+  <p class="section-subtitle">NØVIK STORE · CATALOG</p>
+
+  <div class="catalog-tools">
+    <input class="search-input" id="search" placeholder="Знайти товар..." oninput="renderProducts()">
+    <select class="filter-select" id="filter" onchange="renderProducts()">
+      <option value="all">Усі категорії</option>
+      <option value="perfumes">Парфуми</option>
+      <option value="sneakers">Кросівки</option>
+      <option value="hoodies">Кофти</option>
+      <option value="bags">Сумки</option>
+      <option value="watches">Годинники</option>
+    </select>
+  </div>
+
+  <div class="products" id="products"></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-logo">NØVIK STORE</div>
+  <p class="footer-caption">STYLE IS IN THE DETAILS</p>
+
+  <!-- ЄДИНИЙ БЛОК СОЦМЕРЕЖ У КІНЦІ САЙТУ -->
+  <div class="socials">
+    <a class="social-link telegram" href="https://t.me/novik_store" target="_blank" rel="noopener" aria-label="Telegram">
+      <svg viewBox="0 0 24 24"><path d="M21.7 4.3 18.5 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5 1 12c-1.1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.2 1.3z"/></svg>
+    </a>
+    <a class="social-link instagram" href="https://www.instagram.com/novik_storee/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7zm5 2.3a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 2.2a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6zm5.7-3.1a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z"/></svg>
+    </a>
+    <a class="social-link tiktok" href="https://www.tiktok.com/@novik_store1" target="_blank" rel="noopener" aria-label="TikTok">
+      <svg viewBox="0 0 24 24"><path d="M19.6 7.1a6.8 6.8 0 0 1-4.2-1.5v9.1a6.1 6.1 0 1 1-6.1-6.1c.4 0 .8 0 1.2.1v3.4a2.8 2.8 0 1 0 1.9 2.6V2h3.1c.2 2.1 1.9 3.8 4.1 4v1.1z"/></svg>
+    </a>
+  </div>
+
+  <p class="copyright">© 2026 NØVIK STORE. Усі права захищені.</p>
+</footer>
+
+<!-- CART -->
+
+<div class="modal-backdrop" id="cart-modal" onclick="backdropClose(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Кошик</h2>
+      <button class="close-modal" onclick="closeCart()">×</button>
+    </div>
+
+    <div id="cart-items"></div>
+
+    <div class="cart-total">
+      <span>Загальна сума</span>
+      <strong id="cart-total">0 грн</strong>
+    </div>
+
+    <form class="checkout-form" id="checkout-form">
+      <h3>Оформлення замовлення</h3>
+
+      <label>Ім'я та прізвище</label>
+      <input id="customer-name" required placeholder="Ваше ім'я">
+
+      <label>Номер телефону</label>
+      <input id="customer-phone" type="tel" required placeholder="+380...">
+
+      <label>Місто</label>
+      <input id="customer-city" required placeholder="Ваше місто">
+
+      <label>Відділення або поштомат</label>
+      <input id="customer-branch" required placeholder="Номер відділення">
+
+      <label>Коментар</label>
+      <textarea id="customer-comment" placeholder="Додаткова інформація"></textarea>
+
+      <button class="gold-btn" type="submit">ПІДГОТУВАТИ ЗАМОВЛЕННЯ</button>
+    </form>
+
+    <div class="order-result" id="order-result">
+      <pre id="order-text"></pre>
+      <button class="copy-btn" onclick="copyOrder()">СКОПІЮВАТИ ЗАМОВЛЕННЯ</button>
+      <a class="telegram-btn" href="https://t.me/Nazik4ff" target="_blank" rel="noopener">НАПИСАТИ МЕНЕДЖЕРУ В TELEGRAM</a>
+      <p class="small-note">Скопіюй текст і встав його в чат менеджера. Замовлення не надсилається автоматично. Дочекайся підтвердження менеджера.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const products = [
+  {
+    id:1,category:'bags',
+    name:'Чоловіча сумка-месенджер LV Monogram Shadow Style',
+    price:1400,image:'',
+    description:'Чорна матова PU екошкіра, рельєфна монограма, металевий логотип тон-в-тон. Основне відділення на блискавці, передня кишеня з клапаном, регульований ремінь. Розмір 22×14.5×6 см, 2 відділення.'
+  },
+  {
+    id:2,category:'sneakers',
+    name:'Білі повсякденні кросівки-кеди FASHION',
+    price:900,image:'',
+    description:'Білі гладкі матові кеди з перфорацією на носку та боках. Шнурівка, гумова підошва з протектором. Демісезонна модель.',
+    discount:true
+  },
+  {
+    id:3,category:'hoodies',
+    name:'Чорний світшот Stone Island Style Half-Zip',
+    price:1400,image:'',
+    description:'Щільний бавовняний трикотаж, комір-стійка з блискавкою до середини грудей, еластичні манжети та низ, знімний патч на лівому рукаві. Прямий крій.'
+  },
+  {
+    id:4,category:'perfumes',
+    name:'Jean Paul Gaultier Le Male Le Parfum 125 мл',
+    price:1400,image:'',
+    description:'Чорний матовий флакон із золотими деталями. Кардамон, лаванда, ірис, ваніль та деревні ноти. Східно-деревний аромат EDP Intense.'
+  },
+  {
+    id:5,category:'perfumes',
+    name:'Valentino Uomo Born In Roma Intense 100 мл',
+    price:900,image:'',
+    description:'Чорний градієнтний флакон із рожево-червоними акцентами. Ваніль, імбир, лаванда та ветивер. Східно-фужерний аромат.'
+  },
+  {
+    id:6,category:'perfumes',
+    name:'Emporio Armani Stronger With You Parfum 100 мл',
+    price:800,image:'',
+    description:'Коньячно-червоний градієнт і сріблястий ковпачок. Рожевий перець, мандарин, лаванда, шавлія, каштан, бурбонська ваніль та шкіряний нюанс.'
+  },
+  {
+    id:7,category:'perfumes',
+    name:'EVIL BOY 110 мл',
+    price:850,image:'',
+    description:'Флакон у формі блискавки з чорною глянцевою поверхнею та золотою основою. Перець, бергамот, кедр, шавлія, тонка, какао та амбра. Аромат за мотивами Carolina Herrera Bad Boy.'
+  },
+  {
+    id:8,category:'perfumes',
+    name:'Yves Saint Laurent MYSLF Eau de Parfum 100 мл',
+    price:1000,image:'',
+    description:'Чорний глянцевий флакон. Бергамот, флердоранж, пачулі та Ambrofix. Свіжий деревно-квітковий аромат.'
+  },
+  {
+    id:9,category:'perfumes',
+    name:'French Avenue Liquid Brun 100 мл',
+    price:1550,image:'',
+    description:'Матовий коричневий флакон із золотими деталями. Кориця, кардамон, бергамот, апельсиновий цвіт, ваніль, праліне, деревні ноти, амброксан і мускус. Натхненний Parfums de Marly Althaïr.'
+  },
+  {
+    id:10,category:'perfumes',
+    name:'Azzaro The Most Wanted Parfum 100 мл',
+    price:1600,image:'',
+    description:'Чорний і бурштиновий градієнтний флакон циліндричної форми. Імбир, деревні акорди та бурбонська ваніль. Східний пряно-деревний аромат.'
+  },
+  {
+    id:11,category:'perfumes',
+    name:'Afnan 9 PM Rebel 100 мл',
+    price:1400,image:'',
+    description:'Бордово-червоне скло, сіра накладка та куляста кришка. Ананас, мандарин, зелене яблуко, кедр, дубовий мох, ваніль, карамель, деревина, сіра амбра та мускус. Унісекс.'
+  },
+  {
+    id:12,category:'perfumes',
+    name:'Jean Paul Gaultier Le Beau Le Parfum 125 мл',
+    price:1600,image:'',
+    description:'Градієнт чорного, смарагдового та блакитного кольорів. Ананас, ірис, імбир, кипарис, кокос, тонка, сандал, деревні ноти та амбра.'
+  },
+  {
+    id:13,category:'bags',
+    name:'Чоловіча біла сумка через плече Louis Vuitton Style',
+    price:1400,image:'',
+    description:'Компактна сумка-месенджер із білою поверхнею, сірим принтом і чорним логотипом. PU екошкіра, основне відділення на блискавці, додаткові кишені, регульований чорний ремінь та металева фурнітура.'
+  }
+];
+
+const categoryNames = {
+  bags:'Сумки',
+  sneakers:'Кросівки',
+  hoodies:'Кофти',
+  perfumes:'Парфуми',
+  watches:'Годинники'
+};
+
+function safeLoadCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('novik_cart') || '[]');
+    if (!Array.isArray(saved)) return [];
+
+    return saved.map(item => ({
+      id:Number(item.id),
+      quantity:Math.max(1,Math.floor(Number(item.quantity) || 1))
+    })).filter(item =>
+      Number.isFinite(item.id) &&
+      products.some(p => p.id === item.id)
+    );
+  } catch {
+    return [];
+  }
+}
+
+let cart = safeLoadCart();
+let selectedCategory = 'all';
+let generatedOrder = '';
+
+function formatPrice(price) {
+  return new Intl.NumberFormat('uk-UA').format(price) + ' грн';
+}
+
+function getCartPrice(product) {
+  return product.discount ? Math.round(product.price * 0.95) : product.price;
+}
+
+function renderProducts() {
+  const search = document.getElementById('search').value.toLowerCase();
+  const filter = document.getElementById('filter').value;
+  const category = selectedCategory !== 'all' ? selectedCategory : filter;
+
+  const filtered = products.filter(p => {
+    const matchesCategory = category === 'all' || p.category === category;
+    const matchesSearch = p.name.toLowerCase().includes(search) ||
+      p.description.toLowerCase().includes(search);
+    return matchesCategory && matchesSearch;
+  });
+
+  const container = document.getElementById('products');
+
+  if (category === 'watches' && !search) {
+    container.innerHTML = '<div class="empty-category">Незабаром тут з’являться товари.</div>';
+    return;
+  }
+
+  if (!filtered.length) {
+    container.innerHTML = '<div class="empty-category">Товарів не знайдено.</div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(p => {
+    const price = getCartPrice(p);
+    const imageHTML = p.image
+      ? `<img src="${p.image}" alt="${p.name}">`
+      : 'NØVIK';
+
+    return `
+      <article class="product">
+        <div class="product-image">${imageHTML}</div>
+        <div class="product-info">
+          <div class="product-category">${categoryNames[p.category]}</div>
+          <h3>${p.name}</h3>
+          <p class="product-description">${p.description}</p>
+          <div class="price-row">
+            <span class="price">${formatPrice(price)}</span>
+            <button class="add-btn" onclick="addToCart(${p.id})">ДОДАТИ +</button>
+          </div>
+          ${p.discount ? '<div class="discount-note">-5% за підписку на Instagram і Telegram</div>' : ''}
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function chooseCategory(category) {
+  selectedCategory = category;
+  document.getElementById('filter').value = category;
+  document.getElementById('search').value = '';
+  renderProducts();
+  closeMenu();
+  document.getElementById('catalog').scrollIntoView({behavior:'smooth'});
+}
+
+function toggleMenu() {
+  document.getElementById('side-menu').classList.toggle('open');
+  document.getElementById('menu-overlay').classList.toggle('show');
+}
+
+function closeMenu() {
+  document.getElementById('side-menu').classList.remove('open');
+  document.getElementById('menu-overlay').classList.remove('show');
+}
+
+function saveCart() {
+  localStorage.setItem('novik_cart',JSON.stringify(cart));
+  updateCartCount();
+}
+
+function updateCartCount() {
+  const count = cart.reduce((sum,item) => sum + item.quantity,0);
+  document.getElementById('cart-count').textContent = count;
+}
+
+function addToCart(id) {
+  const existing = cart.find(item => item.id === id);
+  if (existing) existing.quantity++;
+  else cart.push({id,quantity:1});
+
+  saveCart();
+  alert('Товар додано до кошика!');
+}
+
+function renderCart() {
+  const container = document.getElementById('cart-items');
+
+  if (!cart.length) {
+    container.innerHTML = '<p style="color:#999;text-align:center;padding:25px">Кошик поки порожній.</p>';
+    document.getElementById('cart-total').textContent = '0 грн';
+    return;
+  }
+
+  let total = 0;
+
+  container.innerHTML = cart.map(item => {
+    const product = products.find(p => p.id === item.id);
+    if (!product) return '';
+
+    const price = getCartPrice(product);
+    const sum = price * item.quantity;
+    total += sum;
+
+    return `
+      <div class="cart-item">
+        <div>
+          <div class="cart-item-name">${product.name}</div>
+          <div class="cart-item-price">${formatPrice(sum)}</div>
+        </div>
+        <div class="quantity">
+          <button onclick="changeQuantity(${item.id},-1)">−</button>
+          <span>${item.quantity}</span>
+          <button onclick="changeQuantity(${item.id},1)">+</button>
+          <button class="remove-item" onclick="removeFromCart(${item.id})">×</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('cart-total').textContent = formatPrice(total);
+}
+
+function changeQuantity(id,change) {
+  const item = cart.find(p => p.id === id);
+  if (!item) return;
+
+  item.quantity += change;
+
+  if (item.quantity <= 0) {
+    cart = cart.filter(p => p.id !== id);
+  }
+
+  saveCart();
+  renderCart();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(p => p.id !== id);
+  saveCart();
+  renderCart();
+}
+
+function openCart() {
+  renderCart();
+  document.getElementById('cart-modal').classList.add('show');
+}
+
+function closeCart() {
+  document.getElementById('cart-modal').classList.remove('show');
+}
+
+function backdropClose(event) {
+  if (event.target.id === 'cart-modal') closeCart();
+}
+
+document.getElementById('checkout-form').addEventListener('submit',function(event) {
+  event.preventDefault();
+
+  if (!cart.length) {
+    alert('Спочатку додай товари до кошика.');
+    return;
+  }
+
+  const name = document.getElementById('customer-name').value.trim();
+  const phone = document.getElementById('customer-phone').value.trim();
+  const city = document.getElementById('customer-city').value.trim();
+  const branch = document.getElementById('customer-branch').value.trim();
+  const comment = document.getElementById('customer-comment').value.trim();
+
+  let total = 0;
+  let orderItems = '';
+
+  cart.forEach(item => {
+    const product = products.find(p => p.id === item.id);
+    if (!product) return;
+
+    const price = getCartPrice(product);
+    const sum = price * item.quantity;
+    total += sum;
+
+    orderItems += `• ${product.name}\n${item.quantity} шт. × ${formatPrice(price)} = ${formatPrice(sum)}\n`;
+  });
+
+  generatedOrder =
+`ЗАМОВЛЕННЯ — NØVIK STORE
+
+Ім'я: ${name}
+Телефон: ${phone}
+Місто: ${city}
+Відділення / поштомат: ${branch}
+
+ТОВАРИ:
+${orderItems}
+ЗАГАЛЬНА СУМА: ${formatPrice(total)}
+
+Коментар: ${comment || 'Немає'}`;
+
+  document.getElementById('order-text').textContent = generatedOrder;
+  document.getElementById('order-result').classList.add('show');
+});
+
+function copyOrder() {
+  if (!generatedOrder) return;
+
+  navigator.clipboard.writeText(generatedOrder)
+    .then(() => alert('Замовлення скопійовано! Встав його в чат менеджера.'))
+    .catch(() => {
+      const area = document.createElement('textarea');
+      area.value = generatedOrder;
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand('copy');
+      area.remove();
+      alert('Замовлення скопійовано!');
+    });
+}
+
+renderProducts();
+updateCartCount();
+</script>
+
+</body>
+</html>
